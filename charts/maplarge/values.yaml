@@ -33,9 +33,9 @@ license:  # @schema additionalProperties: false
   # @section -- License
   annotations: {}
 
-# -- replicas The number of replicas to create in the StatefulSet. Defaults to 1.
+# -- replicas The number of replicas to create in the StatefulSet. Defaults to 3.
 # @section -- General
-replicas: 3  # @schema minimum: 1
+replicas: 3  # @schema minimum: 0
 
 # -- Overrides the chart name used to name resources
 # @section -- General
