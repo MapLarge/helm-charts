@@ -609,9 +609,9 @@
             }
         },
         "replicas": {
-            "description": "replicas The number of replicas to create in the StatefulSet. Defaults to 1.",
+            "description": "replicas The number of replicas to create in the StatefulSet. Defaults to 3.",
             "type": "integer",
-            "minimum": 1
+            "minimum": 0
         },
         "requireNodeAntiAffinity": {
             "description": "Set to true if you want to REQUIRE that your replicas are placed on different nodes. Recommended for production; left off by default so small/single-node clusters can schedule all replicas.",
