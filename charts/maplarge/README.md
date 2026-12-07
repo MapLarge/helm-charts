@@ -2,7 +2,7 @@
 
 MapLarge Kubernetes Helm Chart
 
-![Version: 4.3.0](https://img.shields.io/badge/Version-4.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 4.3.1](https://img.shields.io/badge/Version-4.3.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 ## Additional Information
 
@@ -77,7 +77,7 @@ $ helm install maplarge maplarge -f custom.values.yaml
 | podAnnotations | object | `{}` | podAnnotations Extra annotations to add to your pods' metadata. Usually unnecessary. |
 | podSecurityContext | object | `{"fsGroup":30102,"fsGroupChangePolicy":"OnRootMismatch","runAsGroup":30102,"runAsNonRoot":true,"runAsUser":30101,"seccompProfile":{"type":"RuntimeDefault"}}` | Sets the podSecurityContext. Defaults run the pod as a non-root user with a RuntimeDefault seccomp profile. Set to {} to fall back to cluster defaults. |
 | preferNodeAntiAffinity | bool | `true` | Set to true if you want to prefer that your replicas are placed on distinct nodes. |
-| replicas | int | `3` | replicas The number of replicas to create in the StatefulSet. Defaults to 1. |
+| replicas | int | `3` | replicas The number of replicas to create in the StatefulSet. Defaults to 3. |
 | requireNodeAntiAffinity | bool | `false` | Set to true if you want to REQUIRE that your replicas are placed on different nodes. Recommended for production; left off by default so small/single-node clusters can schedule all replicas. |
 | securityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}` | Sets the container securityContext. Defaults block privilege escalation, drop all capabilities, and mount the root filesystem read-only (/tmp is an emptyDir; App_Data is the PVC). Set to {} to fall back to cluster defaults. |
 | serviceAccount.annotations | object | `{}` | Specifies Service Account specific Annotations |
