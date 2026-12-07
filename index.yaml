@@ -2,6 +2,19 @@ apiVersion: v1
 entries:
   maplarge:
   - apiVersion: v2
+    created: "2026-12-07T16:56:00.389048718Z"
+    description: MapLarge Kubernetes Helm Chart
+    digest: aa0bf5185c1c73e69640f7242e801cd9d1553c925fd05875a2823bb3c2907d87
+    kubeVersion: '>= 1.19.0-0'
+    maintainers:
+    - email: maplarge.devops@maplarge.com
+      name: MapLarge DevOps
+    name: maplarge
+    type: application
+    urls:
+    - maplarge-4.3.1.tgz
+    version: 4.3.1
+  - apiVersion: v2
     created: "2026-10-08T21:43:01.542062912Z"
     description: MapLarge Kubernetes Helm Chart
     digest: f69939799b15bba47170ef0a88182c58ccc57d3631cafdbbfc8c9f86538807da
@@ -378,4 +391,4 @@ entries:
     urls:
     - maplarge-2.2.0.tgz
     version: 2.2.0
-generated: "2026-10-08T21:43:01.542265421Z"
+generated: "2026-12-07T16:56:00.389231873Z"
