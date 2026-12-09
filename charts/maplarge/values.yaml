@@ -474,6 +474,26 @@ ingress:  # @schema additionalProperties: false
         # @section -- Ingress Configuration
         secretName:  # @schema type: [string, null]
 
+# Ingress only; egress is left to cluster-wide policy. Needs a CNI that
+# enforces NetworkPolicy.
+networkPolicy:  # @schema additionalProperties: false
+  # -- Creates a NetworkPolicy for the MapLarge pods. Pods in the release's namespace can reach them on any port; nothing else can unless listed in ingressFrom.
+  # @section -- Network Policy
+  enabled: false
+  # -- Sources allowed to reach the MapLarge port (listenPort), as NetworkPolicyPeer objects. List the ingress controller or load balancer here, or the site is unreachable from outside the namespace.
+  # @section -- Network Policy
+  ingressFrom: []  # @schema item: object
+  # Example (AWS Load Balancer Controller with target-type ip: the load
+  # balancer's subnets or the VPC CIDR):
+  #   ingressFrom:
+  #     - ipBlock:
+  #         cidr: 10.0.0.0/16
+  # Example (ingress-nginx):
+  #   ingressFrom:
+  #     - namespaceSelector:
+  #         matchLabels:
+  #           kubernetes.io/metadata.name: ingress-nginx
+
 hooks:  # @schema additionalProperties: false
   # -- Enables pre-upgrade hook to ensure proper upgrade procedure for DB binary format revisions
   # @section -- Hooks

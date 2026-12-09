@@ -463,6 +463,23 @@
                 "null"
             ]
         },
+        "networkPolicy": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "description": "Creates a NetworkPolicy for the MapLarge pods. Pods in the release's namespace can reach them on any port; nothing else can unless listed in ingressFrom.",
+                    "type": "boolean"
+                },
+                "ingressFrom": {
+                    "description": "Sources allowed to reach the MapLarge port (listenPort), as NetworkPolicyPeer objects. List the ingress controller or load balancer here, or the site is unreachable from outside the namespace.",
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            },
+            "additionalProperties": false
+        },
         "nodeAffinityPreferences": {
             "description": "Sets the node affinity preferences for the MapLarge pod",
             "type": "array"

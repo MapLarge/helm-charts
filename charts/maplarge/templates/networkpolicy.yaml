@@ -1,0 +1,28 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "maplarge.fullname" . }}
+  labels:
+    app.kubernetes.io/part-of: {{ include "maplarge.name" . }}
+    application: {{ .Release.Name | quote }}
+    {{- include "maplarge.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "maplarge.selectorLabels" . | nindent 6 }}
+  policyTypes:
+    - Ingress
+  ingress:
+    # The namespace's own pods, on any port: other replicas (cluster.json
+    # members) and notebook workloads.
+    - from:
+        - podSelector: {}
+    {{- with .Values.networkPolicy.ingressFrom }}
+    - from:
+        {{- toYaml . | nindent 8 }}
+      ports:
+        - port: {{ include "maplarge.containerPort" $ }}
+          protocol: TCP
+    {{- end }}
+{{- end }}
