@@ -2,7 +2,7 @@
 
 MapLarge Kubernetes Helm Chart
 
-![Version: 4.3.1](https://img.shields.io/badge/Version-4.3.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 4.4.0](https://img.shields.io/badge/Version-4.4.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 ## Additional Information
 
@@ -150,6 +150,13 @@ $ helm install maplarge maplarge -f custom.values.yaml
 | startupProbe.failureThreshold | int | `360` | Failure threshold for startupProbe |
 | startupProbe.httpGet | object | `{"path":"/Cluster/IsReady"}` | Endpoint for the startup probe |
 | startupProbe.periodSeconds | int | `10` | Period seconds for startupProbe |
+
+### Network Policy
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| networkPolicy.enabled | bool | `false` | Creates a NetworkPolicy for the MapLarge pods. Pods in the release's namespace can reach them on any port; nothing else can unless listed in ingressFrom. |
+| networkPolicy.ingressFrom | list | `[]` | Sources allowed to reach the MapLarge port (listenPort), as NetworkPolicyPeer objects. List the ingress controller or load balancer here, or the site is unreachable from outside the namespace. |
 
 ### Notebook configurations
 
